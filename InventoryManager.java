@@ -170,7 +170,7 @@ public boolean updateProduct(String id, String name, double unitPrice,
     existingProduct.setName(name);
     existingProduct.setUnitPrice(unitPrice);
     existingProduct.setReorderLevel(reorderLevel);
-    
+
     addTransaction(
         new StockTransaction(
             "Update Product",
@@ -181,12 +181,16 @@ public boolean updateProduct(String id, String name, double unitPrice,
     );
     return true;
 }
-    public boolean deleteProduct(String id) {
+   public boolean deleteProduct(String id) {
 
     Product product = findProductById(id);
+
     if (product != null) {
         products.remove(product);
 
+        for (Supplier supplier : suppliers) {
+            supplier.removeProductById(id);
+        }
         addTransaction(
             new StockTransaction(
                 "Delete Product",

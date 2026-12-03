@@ -19,18 +19,20 @@ public class StockTransaction {
     }
     public void setTransactionType(String transactionType) {
 
-        if (transactionType != null &&
-            (transactionType.equalsIgnoreCase("Add Product") ||
-             transactionType.equalsIgnoreCase("Update Product") ||
-             transactionType.equalsIgnoreCase("Delete Product") ||
-             transactionType.equalsIgnoreCase("Stock In") ||
-             transactionType.equalsIgnoreCase("Stock Out"))) {
+    if (transactionType != null &&
+        (transactionType.equalsIgnoreCase("Add Product") ||
+         transactionType.equalsIgnoreCase("Update Product") ||
+         transactionType.equalsIgnoreCase("Delete Product") ||
+         transactionType.equalsIgnoreCase("Stock In") ||
+         transactionType.equalsIgnoreCase("Stock Out") ||
+         transactionType.equalsIgnoreCase("Undo Stock In") ||
+         transactionType.equalsIgnoreCase("Undo Stock Out"))) {
 
-            this.transactionType = transactionType;
+        this.transactionType = transactionType;
 
-        } else {
-            throw new IllegalArgumentException("Invalid transaction type.");
-        }
+    } else {
+        throw new IllegalArgumentException("Invalid transaction type.");
+}
     }
     public String getProductId() {
         return productId;
