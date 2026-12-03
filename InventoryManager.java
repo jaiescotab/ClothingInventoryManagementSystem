@@ -3,6 +3,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 public class InventoryManager {
 
@@ -380,28 +382,17 @@ public String generateSummaryReport() {
     int totalUnits = calculateTotalUnits(0);
     double totalInventoryValue = 0;
 
-    int topsCount = 0;
-    int bottomsCount = 0;
-    int outerwearCount = 0;
-
-    double topsValue = 0;
-    double bottomsValue = 0;
-    double outerwearValue = 0;
+    Map<String, Integer> counts = new LinkedHashMap<>();
+    Map<String, Double> values = new LinkedHashMap<>();
 
     for (Product product : products) {
         double value = product.getInventoryValue();
+        String category = product.getCategory();
+
         totalInventoryValue += value;
 
-        if (product.getCategory().equals("Tops")) {
-            topsCount++;
-            topsValue += value;
-        } else if (product.getCategory().equals("Bottoms")) {
-            bottomsCount++;
-            bottomsValue += value;
-        } else if (product.getCategory().equals("Outerwear")) {
-            outerwearCount++;
-            outerwearValue += value;
-        }
+        counts.put(category, counts.getOrDefault(category, 0) + 1);
+        values.put(category, values.getOrDefault(category, 0.0) + value);
     }
     String report = "";
 
@@ -411,13 +402,12 @@ public String generateSummaryReport() {
     report += "Total Inventory Value: " + totalInventoryValue + "\n";
 
     report += "\n===== CATEGORY SUMMARY =====\n";
-    report += "Tops - Products: " + topsCount
-            + ", Inventory Value: " + topsValue + "\n";
-    report += "Bottoms - Products: " + bottomsCount
-            + ", Inventory Value: " + bottomsValue + "\n";
-    report += "Outerwear - Products: " + outerwearCount
-            + ", Inventory Value: " + outerwearValue + "\n";
 
+    for (String category : counts.keySet()) {
+        report += category + " - Products: " + counts.get(category)
+                + ", Inventory Value: "
+                + String.format("%.2f", values.get(category)) + "\n";
+    }
     report += "\n===== LOW-STOCK PRODUCTS =====\n";
 
     ArrayList<Product> lowStockProducts = getLowStockProducts();
