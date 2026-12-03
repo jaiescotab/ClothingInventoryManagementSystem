@@ -396,19 +396,17 @@ public String generateSummaryReport() {
     }
     String report = "";
 
-    report += "\n===== INVENTORY SUMMARY REPORT =====\n";
-    report += "Total Products: " + totalProducts + "\n";
-    report += "Total Units: " + totalUnits + "\n";
-    report += "Total Inventory Value: " + totalInventoryValue + "\n";
+        report += "\n===== INVENTORY SUMMARY REPORT =====\n";
+        report += "Total Products: " + totalProducts + "\n";
+        report += "Total Units: " + totalUnits + "\n";
+        report += "Total Inventory Value: " + String.format("%.2f", totalInventoryValue) + "\n";
 
-    report += "\n===== CATEGORY SUMMARY =====\n";
+        report += "\n===== CATEGORY SUMMARY =====\n";
 
-    for (String category : counts.keySet()) {
-        report += category + " - Products: " + counts.get(category)
-                + ", Inventory Value: "
-                + String.format("%.2f", values.get(category)) + "\n";
-    }
-    report += "\n===== LOW-STOCK PRODUCTS =====\n";
+        for (String category : counts.keySet()) {
+        report += category + " - Products: " + counts.get(category) + ", Inventory Value: " + String.format("%.2f", values.get(category)) + "\n";
+}
+        report += "\n===== LOW-STOCK PRODUCTS =====\n";
 
     ArrayList<Product> lowStockProducts = getLowStockProducts();
 
@@ -416,10 +414,7 @@ public String generateSummaryReport() {
         report += "No low-stock products.\n";
     } else {
         for (Product product : lowStockProducts) {
-            report += "ID: " + product.getId()
-                    + ", Name: " + product.getName()
-                    + ", Quantity: " + product.getQuantity()
-                    + ", Reorder Level: " + product.getReorderLevel() + "\n";
+            report += "ID: " + product.getId() + ", Name: " + product.getName() + ", Quantity: " + product.getQuantity() + ", Reorder Level: " + product.getReorderLevel() + "\n";
         }
     }
     return report;

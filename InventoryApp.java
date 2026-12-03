@@ -26,7 +26,6 @@ public class InventoryApp {
             System.out.println("14. Supplier Management");
             System.out.println("15. Undo Last Transaction");
             System.out.println("0. Exit");
-            System.out.print("Enter your choice: ");
 
             choice = getValidChoice(input, 0, 15);
 
@@ -51,7 +50,7 @@ while (true) {
     System.out.println("Product ID already exists. Please enter another ID.");
 }
     String name = getNonEmptyInput(input, "Enter Product Name: ");
-    double unitPrice = getValidPrice(input);
+    double unitPrice = getValidPrice(input, "Enter Unit Price: ");
     int quantity = getValidNumber(input, "Enter Quantity: ");
     int reorderLevel = getValidNumber(input, "Enter Reorder Level: ");
 
@@ -180,7 +179,7 @@ case 4: {
         System.out.println("\n===== ENTER UPDATED DETAILS =====");
 
         String name = getNonEmptyInput(input, "Enter New Product Name: ");
-        double unitPrice = getValidPrice(input);
+        double unitPrice = getValidPrice(input, "Enter Unit Price: ");
         int reorderLevel = getValidNumber(input, "Enter New Reorder Level: ");
 
         System.out.println("\nEnter the Product Details:");
@@ -282,13 +281,14 @@ case 7: {
         if (inventory.stockOut(id, quantity)) {
             System.out.println("Stock removed successfully!");
             System.out.println("Updated Quantity: " + product.getQuantity());
-            }
-        if (inventory.getLowStockProducts().contains(product)) {
-        System.out.println("WARNING: Product has reached its reorder level!"); }
-        else {
-            System.out.println("Stock out failed. Check available stock.");
-        }
 
+            if (inventory.getLowStockProducts().contains(product)) {
+                System.out.println("WARNING: Product has reached its reorder level!");
+            }
+        } else {
+            System.out.println("Stock out failed. Available quantity: "
+                    + product.getQuantity());
+        }
     }
     break;
 }
@@ -383,12 +383,8 @@ case 12:
             category = "Outerwear";
             break;
     }
-    System.out.print("Minimum Price: ");
-    double minPrice = getValidPrice(input);
-
-    System.out.print("Maximum Price: ");
-    double maxPrice = getValidPrice(input);
-
+    double minPrice = getValidPrice(input, "Minimum Price: ");
+    double maxPrice = getValidPrice(input, "Maximum Price: ");
     if (maxPrice < minPrice) {
         System.out.println("Maximum price cannot be lower than minimum price.");
         break;
@@ -507,23 +503,23 @@ case 0:
         }
     }
 }
-        private static int getValidChoice(Scanner input, int minimum, int maximum) {
-        while (true) {
-            try {
-                int choice = Integer.parseInt(input.nextLine());
+    private static int getValidChoice(Scanner input, int minimum, int maximum) {
+    while (true) {
+        System.out.print("Enter your choice: ");
 
-                if (choice >= minimum && choice <= maximum) {
-                    return choice;
-                }
-                System.out.println("Invalid choice. Please enter a number from "
-                        + minimum + " to " + maximum + ".");
-                System.out.print("Enter your choice: ");
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                System.out.print("Enter your choice: ");
+        try {
+            int choice = Integer.parseInt(input.nextLine());
+
+            if (choice >= minimum && choice <= maximum) {
+                return choice;
             }
+            System.out.println("Invalid choice. Please enter a number from "
+                    + minimum + " to " + maximum + ".");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
         }
     }
+}
 private static void pointOfSale(Scanner input, InventoryManager inventory) {
 
     ArrayList<CartItem> cart = new ArrayList<>();
@@ -540,7 +536,7 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
         } else {
             System.out.println("Product: " + product.getName());
             System.out.println("Available Stock: " + product.getQuantity());
-            System.out.println("Unit Price: " + product.getUnitPrice());
+            System.out.printf("Unit Price: %.2f%n", product.getUnitPrice());
 
             int quantity = getValidNumber(input, "Enter Quantity: ");
 
@@ -565,11 +561,12 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
     System.out.println("\n===== SHOPPING CART =====");
 
     for (CartItem item : cart) {
-        System.out.println(item.getProduct().getName()
-                + " x " + item.getQuantity()
-                + " = " + inventory.calculateItemSubtotal(item));
+        System.out.printf("%s x %d = %.2f%n",
+        item.getProduct().getName(),
+        item.getQuantity(),
+        inventory.calculateItemSubtotal(item));
     }
-    System.out.println("Subtotal: " + subtotal);
+    System.out.printf("Subtotal: %.2f%n", subtotal);
 
     System.out.println("\nDiscount:");
     System.out.println("1. No Discount");
@@ -729,7 +726,7 @@ private static void displayProduct(Product product) {
     System.out.println("Product ID: " + product.getId());
     System.out.println("Product Name: " + product.getName());
     System.out.println("Category: " + product.getCategory());
-    System.out.println("Unit Price: " + product.getUnitPrice());
+    System.out.printf("Unit Price: %.2f%n", product.getUnitPrice());
     System.out.println("Quantity: " + product.getQuantity());
     System.out.println("Reorder Level: " + product.getReorderLevel());
     System.out.println("Additional Details: " + product.getProductInfo());
