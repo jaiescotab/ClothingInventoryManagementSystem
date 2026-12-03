@@ -66,6 +66,7 @@ public abstract class Product {
     }
     public abstract String getCategory();
     public abstract String getProductInfo();
+    public abstract void updateProductDetails(String[] details);
     public String getStorageData() {
     return getProductInfo();
 }
