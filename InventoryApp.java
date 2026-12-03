@@ -459,19 +459,24 @@ case 0:
         } while (choice != 0);
         input.close();
     }
-    private static String getNonEmptyInput(Scanner input, String message) {
-        String value;
+   private static String getNonEmptyInput(Scanner input, String message) {
+    String value;
 
-        while (true) {
-            System.out.print(message);
-            value = input.nextLine();
+    while (true) {
+        System.out.print(message);
+        value = input.nextLine();
 
-            if (!value.isBlank()) {
-                return value;
-            }
+        if (value.isBlank()) {
             System.out.println("Input cannot be empty. Please try again.");
+            continue;
         }
+        if (value.contains("|")) {
+            System.out.println("Input cannot contain |.");
+            continue;
+        }
+        return value;
     }
+}
     private static int getValidNumber(Scanner input, String message) {
         while (true) {
             try {
@@ -487,21 +492,21 @@ case 0:
             }
         }
     }
-    private static double getValidPrice(Scanner input) {
-        while (true) {
-            try {
-                System.out.print("Enter Unit Price: ");
-                double price = Double.parseDouble(input.nextLine());
+   private static double getValidPrice(Scanner input, String message) {
+    while (true) {
+        try {
+            System.out.print(message);
+            double price = Double.parseDouble(input.nextLine());
 
-                if (Double.isFinite(price) && price >= 0) {
-                    return price;
-                }
-                System.out.println("Unit price must be a valid non-negative number.");
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid number.");
+            if (Double.isFinite(price) && price >= 0) {
+                return price;
             }
+            System.out.println("Price must be a valid non-negative number.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a valid number.");
         }
     }
+}
         private static int getValidChoice(Scanner input, int minimum, int maximum) {
         while (true) {
             try {
@@ -526,8 +531,7 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
 
     do {
         System.out.println("\n===== POINT OF SALE =====");
-        System.out.print("Enter Product ID: ");
-        String id = input.nextLine();
+        String id = getNonEmptyInput(input, "Enter Product ID: ");
 
         Product product = inventory.findProductById(id);
 

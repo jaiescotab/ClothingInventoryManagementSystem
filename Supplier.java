@@ -70,6 +70,6 @@ public class Supplier {
         return restockList;
     }
     public void removeProductById(String productId) {
-    products.removeIf(product -> product.getId().equals(productId));
+    products.removeIf(product -> product.getId().equalsIgnoreCase(productId));
 }
 }
