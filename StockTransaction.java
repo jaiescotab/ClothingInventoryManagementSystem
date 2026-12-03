@@ -14,11 +14,9 @@ public class StockTransaction {
         setQuantity(quantity);
         setTimestamp(timestamp);
     }
-
     public String getTransactionType() {
         return transactionType;
     }
-
     public void setTransactionType(String transactionType) {
 
         if (transactionType != null &&
@@ -34,11 +32,9 @@ public class StockTransaction {
             throw new IllegalArgumentException("Invalid transaction type.");
         }
     }
-
     public String getProductId() {
         return productId;
     }
-
     public void setProductId(String productId) {
 
         if (productId != null && !productId.isBlank()) {
@@ -47,11 +43,9 @@ public class StockTransaction {
             throw new IllegalArgumentException("Product ID cannot be empty.");
         }
     }
-
     public int getQuantity() {
         return quantity;
     }
-
     public void setQuantity(int quantity) {
 
         if (quantity >= 0) {
@@ -60,11 +54,9 @@ public class StockTransaction {
             throw new IllegalArgumentException("Quantity cannot be negative.");
         }
     }
-
     public LocalDateTime getTimestamp() {
         return timestamp;
     }
-
     public void setTimestamp(LocalDateTime timestamp) {
 
         if (timestamp != null) {

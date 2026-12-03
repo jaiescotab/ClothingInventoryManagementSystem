@@ -69,4 +69,7 @@ public abstract class Product {
     public String getStorageData() {
     return getProductInfo();
 }
+public double getInventoryValue() {
+    return getUnitPrice() * getQuantity();
+}
 }

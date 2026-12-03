@@ -358,47 +358,22 @@ public void sortByPrice(boolean ascending) {
     }
         }
         public String generateSummaryReport() {
+           int totalProducts = products.size();
+           int totalUnits = calculateTotalUnits(0);
+           double totalInventoryValue = 0;
 
-    int totalProducts = products.size();
-    int totalUnits = calculateTotalUnits(0);
-    double totalInventoryValue = 0;
+          for (Product product : products) {
 
-    int topsCount = 0;
-    int bottomsCount = 0;
-    int outerwearCount = 0;
+            totalInventoryValue +=
+             product.getInventoryValue();
 
-    double topsValue = 0;
-    double bottomsValue = 0;
-    double outerwearValue = 0;
-
-    for (Product product : products) {
-
-        double productValue = product.getUnitPrice() * product.getQuantity();
-
-        totalInventoryValue += productValue;
-
-        if (product.getCategory().equals("Tops")) {
-            topsCount++;
-            topsValue += productValue;
-        } else if (product.getCategory().equals("Bottoms")) {
-            bottomsCount++;
-            bottomsValue += productValue;
-        } else if (product.getCategory().equals("Outerwear")) {
-            outerwearCount++;
-            outerwearValue += productValue;
-        }
-    }
+}
     String report = "";
 
     report += "\n===== INVENTORY SUMMARY REPORT =====\n";
     report += "Total Products: " + totalProducts + "\n";
     report += "Total Units: " + totalUnits + "\n";
     report += "Total Inventory Value: " + totalInventoryValue + "\n";
-
-    report += "\n===== CATEGORY BREAKDOWN =====\n";
-    report += "Tops: " + topsCount + " products, Value: " + topsValue + "\n";
-    report += "Bottoms: " + bottomsCount + " products, Value: " + bottomsValue + "\n";
-    report += "Outerwear: " + outerwearCount + " products, Value: " + outerwearValue + "\n";
 
     report += "\n===== LOW-STOCK PRODUCTS =====\n";
 
