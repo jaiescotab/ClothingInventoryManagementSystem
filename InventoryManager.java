@@ -259,19 +259,31 @@ public boolean updateProduct(String id, String name, double unitPrice,
         }
         return false;
     }
-    public boolean undoLastTransaction() {
+   
+
+public boolean undoLastTransaction() {
 
     if (transactions.isEmpty()) {
         return false;
     }
 
-    StockTransaction lastTransaction =
-            transactions.get(transactions.size() - 1);
+    StockTransaction lastTransaction = null;
 
-    String type = lastTransaction.getTransactionType();
+    // Find the most recent stock movement.
+    for (int i = transactions.size() - 1; i >= 0; i--) {
 
-    if (!type.equalsIgnoreCase("Stock In")
-            && !type.equalsIgnoreCase("Stock Out")) {
+        StockTransaction transaction = transactions.get(i);
+        String type = transaction.getTransactionType();
+
+        if (type.equalsIgnoreCase("Stock In")
+                || type.equalsIgnoreCase("Stock Out")) {
+
+            lastTransaction = transaction;
+            break;
+        }
+    }
+
+    if (lastTransaction == null) {
         return false;
     }
 
@@ -282,8 +294,10 @@ public boolean updateProduct(String id, String name, double unitPrice,
     }
 
     int quantity = lastTransaction.getQuantity();
+    String type = lastTransaction.getTransactionType();
 
     if (type.equalsIgnoreCase("Stock In")) {
+
         if (product.getQuantity() < quantity) {
             return false;
         }
@@ -294,7 +308,16 @@ public boolean updateProduct(String id, String name, double unitPrice,
         product.setQuantity(product.getQuantity() + quantity);
     }
 
-    transactions.remove(transactions.size() - 1);
+    // Record the reversal.
+    String reversalType = type.equalsIgnoreCase("Stock In")
+            ? "Undo Stock In" : "Undo Stock Out";
+
+    addTransaction(new StockTransaction(
+            reversalType,
+            product.getId(),
+            quantity,
+            LocalDateTime.now()
+    ));
 
     return true;
 }
