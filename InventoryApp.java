@@ -32,75 +32,80 @@ public class InventoryApp {
 
             switch (choice) {
 
-                case 1: {
-                    System.out.println("\n===== ADD PRODUCT =====");
-                    System.out.println("1. Tops");
-                    System.out.println("2. Bottoms");
-                    System.out.println("3. Outerwear");
+             
+case 1: {
+    System.out.println("\n===== ADD PRODUCT =====");
+    System.out.println("1. Tops");
+    System.out.println("2. Bottoms");
+    System.out.println("3. Outerwear");
 
-                    int categoryChoice = getValidChoice(input, 1, 3);
+    int categoryChoice = getValidChoice(input, 1, 3);
 
-                    String id;
+  String id;
+  
+   while (true) {
+    id = getNonEmptyInput(input, "Enter Product ID: ");
 
-                    while (true) {
-                        id = getNonEmptyInput(input, "Enter Product ID: ");
+    if (inventory.isProductIdAvailable(id)) {
+        break;
+    }
+    System.out.println("Product ID already exists. Please enter another ID.");
+}
+    String name = getNonEmptyInput(input, "Enter Product Name: ");
+    double unitPrice = getValidPrice(input);
+    int quantity = getValidNumber(input, "Enter Quantity: ");
+    int reorderLevel = getValidNumber(input, "Enter Reorder Level: ");
 
-                        if (inventory.findProductById(id) == null) {
-                            break;
-                        }
-                        System.out.println("Product ID already exists. Please try another ID.");
-                    }
-                    String name = getNonEmptyInput(input, "Enter Product Name: ");
-                    double unitPrice = getValidPrice(input);
-                    int quantity = getValidNumber(input, "Enter Quantity: ");
-                    int reorderLevel = getValidNumber(input, "Enter Reorder Level: ");
+    Product product;
 
-                    switch (categoryChoice) {
+    switch (categoryChoice) {
 
-                        case 1: {
-                            System.out.println("\n===== TOPS DETAILS =====");
+        case 1: {
+            System.out.println("\n===== TOPS DETAILS =====");
 
-                            String size = getNonEmptyInput(input, "Enter Size: ");
-                            String color = getNonEmptyInput(input, "Enter Color: ");
-                            String sleeveType = getNonEmptyInput(input, "Enter Sleeve Type: ");
+            String size = getNonEmptyInput(input, "Enter Size: ");
+            String color = getNonEmptyInput(input, "Enter Color: ");
+            String sleeveType = getNonEmptyInput(input, "Enter Sleeve Type: ");
 
-                            Tops product = new Tops(id, name, unitPrice, quantity,
-                                    reorderLevel, size, color, sleeveType);
+            product = new Tops(id, name, unitPrice, quantity,
+                    reorderLevel, size, color, sleeveType);
+            break;
+        }
 
-                            inventory.addProduct(product);
-                            break;
-                        }
-                        case 2: {
-                            System.out.println("\n===== BOTTOMS DETAILS =====");
+        case 2: {
+            System.out.println("\n===== BOTTOMS DETAILS =====");
 
-                            String waistSize = getNonEmptyInput(input, "Enter Waist Size: ");
-                            String color = getNonEmptyInput(input, "Enter Color: ");
-                            String length = getNonEmptyInput(input, "Enter Length: ");
+            String waistSize = getNonEmptyInput(input, "Enter Waist Size: ");
+            String color = getNonEmptyInput(input, "Enter Color: ");
+            String length = getNonEmptyInput(input, "Enter Length: ");
 
-                            Bottoms product = new Bottoms(id, name, unitPrice, quantity,
-                                    reorderLevel, waistSize, color, length);
+            product = new Bottoms(id, name, unitPrice, quantity,
+                    reorderLevel, waistSize, color, length);
+            break;
+        }
 
-                            inventory.addProduct(product);
-                            break;
-                        }
-                        case 3: {
-                            System.out.println("\n===== OUTERWEAR DETAILS =====");
+        default: {
+            System.out.println("\n===== OUTERWEAR DETAILS =====");
 
-                            String size = getNonEmptyInput(input, "Enter Size: ");
-                            String color = getNonEmptyInput(input, "Enter Color: ");
-                            String garmentType = getNonEmptyInput(input, "Enter Garment Type: ");
+            String size = getNonEmptyInput(input, "Enter Size: ");
+            String color = getNonEmptyInput(input, "Enter Color: ");
+            String garmentType = getNonEmptyInput(input, "Enter Garment Type: ");
 
-                            Outerwear product = new Outerwear(id, name, unitPrice, quantity,
-                                    reorderLevel, size, color, garmentType);
+            product = new Outerwear(id, name, unitPrice, quantity,
+                    reorderLevel, size, color, garmentType);
+            break;
+        }
+    }
 
-                            inventory.addProduct(product);
-                            break;
-                        }
-                    }
+    try {
+        inventory.addProduct(product);
+        System.out.println("\nProduct added successfully!");
+        System.out.println("Total Products: " + inventory.getProducts().size());
+    } catch (IllegalArgumentException e) {
+        System.out.println(e.getMessage());
+    }
 
-                    System.out.println("\nProduct added successfully!");
-                    System.out.println("Total Products: " + inventory.getProducts().size());
-                    break;
+    break;
                 }
                 case 2:
                     System.out.println("\n===== ALL PRODUCTS =====");

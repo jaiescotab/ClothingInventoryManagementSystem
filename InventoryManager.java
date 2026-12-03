@@ -112,17 +112,8 @@ public class InventoryManager {
     public ArrayList<StockTransaction> getTransactions() {
         return new ArrayList<>(transactions);
     }
-   public Product findProductById(String id) {
-    if (id == null || id.isBlank()) {
-        throw new IllegalArgumentException("Product ID cannot be empty.");
-    }
-
-    for (Product product : products) {
-        if (product.getId().equals(id)) {
-            return product;
-        }
-    }
-    return null;
+   public boolean isProductIdAvailable(String id) {
+    return findProductById(id) == null;
     }
         public ArrayList<Product> searchProductsByName(String name) {
 
@@ -157,7 +148,17 @@ public class InventoryManager {
         );
     }
     }
-   
+    public Product findProductById(String id) {
+    if (id == null || id.isBlank()) {
+        throw new IllegalArgumentException("Product ID cannot be null or blank.");
+    }
+    for (Product product : products) {
+        if (product.getId().equalsIgnoreCase(id)) {
+            return product;
+        }
+    }
+    return null;
+}
 public boolean updateProduct(String id, String name, double unitPrice,
         int reorderLevel, String[] details) {
 
@@ -181,7 +182,7 @@ public boolean updateProduct(String id, String name, double unitPrice,
     );
     return true;
 }
-   public boolean deleteProduct(String id) {
+ public boolean deleteProduct(String id) {
 
     Product product = findProductById(id);
 
@@ -259,8 +260,6 @@ public boolean updateProduct(String id, String name, double unitPrice,
         }
         return false;
     }
-   
-
 public boolean undoLastTransaction() {
 
     if (transactions.isEmpty()) {
@@ -269,7 +268,7 @@ public boolean undoLastTransaction() {
 
     StockTransaction lastTransaction = null;
 
-    // Find the most recent stock movement.
+    // Find the most recent stock movement
     for (int i = transactions.size() - 1; i >= 0; i--) {
 
         StockTransaction transaction = transactions.get(i);
@@ -507,6 +506,7 @@ public ArrayList<Product> getRestockListBySupplier(String supplierId) {
 public ArrayList<Supplier> getSuppliers() {
     return new ArrayList<>(suppliers);
 }
+
 public ArrayList<Product> filterProducts(String category, double minPrice, double maxPrice, String stockStatus) {
 
     ArrayList<Product> filteredProducts = new ArrayList<>();
