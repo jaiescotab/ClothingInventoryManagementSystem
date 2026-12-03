@@ -144,13 +144,7 @@ case 2:
 
                         if (product != null) {
                             System.out.println("\n===== PRODUCT FOUND =====");
-                            System.out.println("Product ID: " + product.getId());
-                            System.out.println("Product Name: " + product.getName());
-                            System.out.println("Category: " + product.getCategory());
-                            System.out.println("Unit Price: " + product.getUnitPrice());
-                            System.out.println("Quantity: " + product.getQuantity());
-                            System.out.println("Reorder Level: " + product.getReorderLevel());
-                            System.out.println("Additional Details: " + product.getProductInfo());
+                                displayProduct(product);
                         } else {
                             System.out.println("No product found with that ID.");
                         }
@@ -165,14 +159,7 @@ case 2:
                             System.out.println("\n===== SEARCH RESULTS =====");
 
                             for (Product product : foundProducts) {
-                                System.out.println("\n-------------------------");
-                                System.out.println("Product ID: " + product.getId());
-                                System.out.println("Product Name: " + product.getName());
-                                System.out.println("Category: " + product.getCategory());
-                                System.out.println("Unit Price: " + product.getUnitPrice());
-                                System.out.println("Quantity: " + product.getQuantity());
-                                System.out.println("Reorder Level: " + product.getReorderLevel());
-                                System.out.println("Additional Details: " + product.getProductInfo());
+                    displayProduct(product);
                             }
                         }
                     }
@@ -188,13 +175,7 @@ case 4: {
         System.out.println("Product not found.");
     } else {
         System.out.println("\n===== CURRENT PRODUCT DETAILS =====");
-        System.out.println("Product ID: " + existingProduct.getId());
-        System.out.println("Product Name: " + existingProduct.getName());
-        System.out.println("Category: " + existingProduct.getCategory());
-        System.out.println("Unit Price: " + existingProduct.getUnitPrice());
-        System.out.println("Quantity: " + existingProduct.getQuantity());
-        System.out.println("Reorder Level: " + existingProduct.getReorderLevel());
-        System.out.println("Additional Details: " + existingProduct.getProductInfo());
+        displayProduct(existingProduct);
 
         System.out.println("\n===== ENTER UPDATED DETAILS =====");
 
@@ -217,14 +198,7 @@ case 4: {
             System.out.println("\nProduct updated successfully!");
 
             System.out.println("\n===== UPDATED PRODUCT DETAILS =====");
-            System.out.println("Product ID: " + existingProduct.getId());
-            System.out.println("Product Name: " + existingProduct.getName());
-            System.out.println("Category: " + existingProduct.getCategory());
-            System.out.println("Unit Price: " + existingProduct.getUnitPrice());
-            System.out.println("Quantity: " + existingProduct.getQuantity());
-            System.out.println("Reorder Level: " + existingProduct.getReorderLevel());
-            System.out.println("Additional Details: " + existingProduct.getProductInfo());
-
+            displayProduct(existingProduct);
         } else {
             System.out.println("Product update failed.");
         }
@@ -241,13 +215,7 @@ case 5: {
                         System.out.println("Product not found.");
                     } else {
                         System.out.println("\n===== PRODUCT DETAILS =====");
-                        System.out.println("Product ID: " + product.getId());
-                        System.out.println("Product Name: " + product.getName());
-                        System.out.println("Category: " + product.getCategory());
-                        System.out.println("Unit Price: " + product.getUnitPrice());
-                        System.out.println("Quantity: " + product.getQuantity());
-                        System.out.println("Reorder Level: " + product.getReorderLevel());
-                        System.out.println("Additional Details: " + product.getProductInfo());
+                        displayProduct(product);
 
                         String confirmation;
                         while (true) {
@@ -334,13 +302,7 @@ case 8: {
                     } else {
                         for (Product product : lowStockProducts) {
                             System.out.println("\n-------------------------");
-                            System.out.println("Product ID: " + product.getId());
-                            System.out.println("Product Name: " + product.getName());
-                            System.out.println("Category: " + product.getCategory());
-                            System.out.println("Unit Price: " + product.getUnitPrice());
-                            System.out.println("Quantity: " + product.getQuantity());
-                            System.out.println("Reorder Level: " + product.getReorderLevel());
-                            System.out.println("Additional Details: " + product.getProductInfo());
+                            displayProduct(product);
                         }
                     }
                     break;
@@ -370,13 +332,7 @@ case 9: {
 
                     for (Product product : inventory.getProducts()) {
                         System.out.println("\n-------------------------");
-                        System.out.println("Product ID: " + product.getId());
-                        System.out.println("Product Name: " + product.getName());
-                        System.out.println("Category: " + product.getCategory());
-                        System.out.println("Unit Price: " + product.getUnitPrice());
-                        System.out.println("Quantity: " + product.getQuantity());
-                        System.out.println("Reorder Level: " + product.getReorderLevel());
-                        System.out.println("Additional Details: " + product.getProductInfo());
+                       displayProduct(product);
                     }
                     break;
                 }
@@ -764,5 +720,14 @@ private static void supplierManagement(
             }
         }
     } while (choice != 0);
+}
+private static void displayProduct(Product product) {
+    System.out.println("Product ID: " + product.getId());
+    System.out.println("Product Name: " + product.getName());
+    System.out.println("Category: " + product.getCategory());
+    System.out.println("Unit Price: " + product.getUnitPrice());
+    System.out.println("Quantity: " + product.getQuantity());
+    System.out.println("Reorder Level: " + product.getReorderLevel());
+    System.out.println("Additional Details: " + product.getProductInfo());
 }
 }

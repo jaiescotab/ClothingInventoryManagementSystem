@@ -278,11 +278,9 @@ public boolean undoLastTransaction() {
             break;
         }
     }
-
     if (lastTransaction == null) {
         return false;
     }
-
     Product product = findProductById(lastTransaction.getProductId());
 
     if (product == null) {
@@ -314,7 +312,6 @@ public boolean undoLastTransaction() {
             quantity,
             LocalDateTime.now()
     ));
-
     return true;
 }
     public ArrayList<Product> getLowStockProducts() {
@@ -377,8 +374,7 @@ public void sortByQuantity(boolean ascending) {
             }
         }
     }
-        }
-      
+}
 public String generateSummaryReport() {
     int totalProducts = products.size();
     int totalUnits = calculateTotalUnits(0);
@@ -452,7 +448,6 @@ public void saveData() {
                     + "|" + product.getReorderLevel()
                     + "|" + product.getStorageData());
         }
-
         // Save suppliers
         for (Supplier supplier : suppliers) {
             writer.println("S|" + supplier.getSupplierId()
@@ -465,7 +460,6 @@ public void saveData() {
                         + "|" + product.getId());
             }
         }
-
         // Save transactions
         for (StockTransaction transaction : transactions) {
             writer.println("T|" + transaction.getTransactionType()
@@ -530,7 +524,6 @@ public ArrayList<Product> getRestockListBySupplier(String supplierId) {
 public ArrayList<Supplier> getSuppliers() {
     return new ArrayList<>(suppliers);
 }
-
 public ArrayList<Product> filterProducts(String category, double minPrice, double maxPrice, String stockStatus) {
 
     ArrayList<Product> filteredProducts = new ArrayList<>();
@@ -627,7 +620,6 @@ public boolean processSale(ArrayList<CartItem> cart) {
     if (cart == null || cart.isEmpty() || !hasSufficientStock(cart)) {
         return false;
     }
-
     for (CartItem item : cart) {
         stockOut(item.getProduct().getId(), item.getQuantity());
     }
