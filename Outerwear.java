@@ -1,11 +1,12 @@
-
 public class Outerwear extends Product {
 
     private String size;
     private String color;
     private String garmentType;
 
-    public Outerwear(String id, String name, double unitPrice, int quantity, int reorderLevel, String size, String color, String garmentType) {
+    public Outerwear(String id, String name, double unitPrice, int quantity,
+            int reorderLevel, String size, String color, String garmentType) {
+
         super(id, name, unitPrice, quantity, reorderLevel);
 
         setSize(size);
@@ -19,7 +20,7 @@ public class Outerwear extends Product {
         if (size != null && !size.isBlank()) {
             this.size = size;
         } else {
-            throw new IllegalArgumentException("Size cannot be null or blank.");
+            throw new IllegalArgumentException("Size cannot be blank.");
         }
     }
     public String getColor() {
@@ -29,7 +30,7 @@ public class Outerwear extends Product {
         if (color != null && !color.isBlank()) {
             this.color = color;
         } else {
-            throw new IllegalArgumentException("Color cannot be null or blank.");
+            throw new IllegalArgumentException("Color cannot be blank.");
         }
     }
     public String getGarmentType() {
@@ -39,7 +40,7 @@ public class Outerwear extends Product {
         if (garmentType != null && !garmentType.isBlank()) {
             this.garmentType = garmentType;
         } else {
-            throw new IllegalArgumentException("Garment type cannot be null or blank.");
+            throw new IllegalArgumentException("Garment type cannot be blank.");
         }
     }
     @Override
@@ -48,10 +49,21 @@ public class Outerwear extends Product {
     }
     @Override
     public String getProductInfo() {
-        return "Size: " + size + ", Color: " + color + ", Garment Type: " + garmentType;
+        return "Size: " + size + ", Color: " + color
+                + ", Garment Type: " + garmentType;
     }
     @Override
     public String getStorageData() {
         return size + "|" + color + "|" + garmentType;
-}
+    }
+    @Override
+    public void updateProductDetails(String[] details) {
+        if (details == null || details.length != 3) {
+            throw new IllegalArgumentException(
+                    "Outerwear requires exactly three details.");
+        }
+        setSize(details[0]);
+        setColor(details[1]);
+        setGarmentType(details[2]);
+    }
 }

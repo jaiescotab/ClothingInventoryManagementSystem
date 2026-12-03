@@ -168,77 +168,59 @@ public class InventoryApp {
                     }
                     break;
                 }
-                case 4: {
-                    System.out.println("\n===== UPDATE PRODUCT =====");
+               
+case 4: {
+    System.out.println("\n===== UPDATE PRODUCT =====");
 
-                    String id = getNonEmptyInput(input, "Enter Product ID to update: ");
-                    Product existingProduct = inventory.findProductById(id);
+    String id = getNonEmptyInput(input, "Enter Product ID to update: ");
+    Product existingProduct = inventory.findProductById(id);
 
-                    if (existingProduct == null) {
-                        System.out.println("Product not found.");
-                    } else {
-                        System.out.println("\n===== CURRENT PRODUCT DETAILS =====");
-                        System.out.println("Product ID: " + existingProduct.getId());
-                        System.out.println("Product Name: " + existingProduct.getName());
-                        System.out.println("Category: " + existingProduct.getCategory());
-                        System.out.println("Unit Price: " + existingProduct.getUnitPrice());
-                        System.out.println("Quantity: " + existingProduct.getQuantity());
-                        System.out.println("Reorder Level: " + existingProduct.getReorderLevel());
-                        System.out.println("Additional Details: " + existingProduct.getProductInfo());
-                        System.out.println("\n===== ENTER UPDATED DETAILS =====");
+    if (existingProduct == null) {
+        System.out.println("Product not found.");
+    } else {
+        System.out.println("\n===== CURRENT PRODUCT DETAILS =====");
+        System.out.println("Product ID: " + existingProduct.getId());
+        System.out.println("Product Name: " + existingProduct.getName());
+        System.out.println("Category: " + existingProduct.getCategory());
+        System.out.println("Unit Price: " + existingProduct.getUnitPrice());
+        System.out.println("Quantity: " + existingProduct.getQuantity());
+        System.out.println("Reorder Level: " + existingProduct.getReorderLevel());
+        System.out.println("Additional Details: " + existingProduct.getProductInfo());
 
-                        String name = getNonEmptyInput(input, "Enter New Product Name: ");
-                        double unitPrice = getValidPrice(input);
-                        int reorderLevel = getValidNumber(input, "Enter New Reorder Level: ");
+        System.out.println("\n===== ENTER UPDATED DETAILS =====");
 
-                        Product updatedProduct = null;
+        String name = getNonEmptyInput(input, "Enter New Product Name: ");
+        double unitPrice = getValidPrice(input);
+        int reorderLevel = getValidNumber(input, "Enter New Reorder Level: ");
 
-                        if (existingProduct.getCategory().equals("Tops")) {
+        System.out.println("\nEnter the three category-specific details in the same order shown above.");
 
-                            String size = getNonEmptyInput(input, "Enter New Size: ");
-                            String color = getNonEmptyInput(input, "Enter New Color: ");
-                            String sleeveType = getNonEmptyInput(input, "Enter New Sleeve Type: ");
+        String[] details = new String[3];
 
-                            updatedProduct = new Tops(
-                                    id, name, unitPrice, existingProduct.getQuantity(),
-                                    reorderLevel, size, color, sleeveType
-                            );
-                        } else if (existingProduct.getCategory().equals("Bottoms")) {
-                            String waistSize = getNonEmptyInput(input, "Enter New Waist Size: ");
-                            String color = getNonEmptyInput(input, "Enter New Color: ");
-                            String length = getNonEmptyInput(input, "Enter New Length: ");
+        details[0] = getNonEmptyInput(input, "Enter New First Detail: ");
+        details[1] = getNonEmptyInput(input, "Enter New Second Detail: ");
+        details[2] = getNonEmptyInput(input, "Enter New Third Detail: ");
 
-                            updatedProduct = new Bottoms(
-                                    id, name, unitPrice, existingProduct.getQuantity(),
-                                    reorderLevel, waistSize, color, length
-                            );
-                        } else if (existingProduct.getCategory().equals("Outerwear")) {
-                            String size = getNonEmptyInput(input, "Enter New Size: ");
-                            String color = getNonEmptyInput(input, "Enter New Color: ");
-                            String garmentType = getNonEmptyInput(input, "Enter New Garment Type: ");
+        if (inventory.updateProduct(
+                id, name, unitPrice, reorderLevel, details)) {
 
-                            updatedProduct = new Outerwear(
-                                    id, name, unitPrice, existingProduct.getQuantity(),
-                                    reorderLevel, size, color, garmentType
-                            );
-                        }
-                        if (inventory.updateProduct(id, updatedProduct)) {
-                            System.out.println("\nProduct updated successfully!");
+            System.out.println("\nProduct updated successfully!");
 
-                            System.out.println("\n===== UPDATED PRODUCT DETAILS =====");
-                            System.out.println("Product ID: " + updatedProduct.getId());
-                            System.out.println("Product Name: " + updatedProduct.getName());
-                            System.out.println("Category: " + updatedProduct.getCategory());
-                            System.out.println("Unit Price: " + updatedProduct.getUnitPrice());
-                            System.out.println("Quantity: " + updatedProduct.getQuantity());
-                            System.out.println("Reorder Level: " + updatedProduct.getReorderLevel());
-                            System.out.println("Additional Details: " + updatedProduct.getProductInfo());
-                        } else {
-                            System.out.println("Product update failed.");
-                        }
-                    }
-                    break;
-                }
+            System.out.println("\n===== UPDATED PRODUCT DETAILS =====");
+            System.out.println("Product ID: " + existingProduct.getId());
+            System.out.println("Product Name: " + existingProduct.getName());
+            System.out.println("Category: " + existingProduct.getCategory());
+            System.out.println("Unit Price: " + existingProduct.getUnitPrice());
+            System.out.println("Quantity: " + existingProduct.getQuantity());
+            System.out.println("Reorder Level: " + existingProduct.getReorderLevel());
+            System.out.println("Additional Details: " + existingProduct.getProductInfo());
+
+        } else {
+            System.out.println("Product update failed.");
+        }
+    }
+    break;
+}
                 case 5: {
                     System.out.println("\n===== DELETE PRODUCT =====");
 

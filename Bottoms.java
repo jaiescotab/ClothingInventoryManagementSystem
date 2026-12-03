@@ -1,11 +1,12 @@
-
 public class Bottoms extends Product {
 
     private String waistSize;
     private String color;
     private String length;
 
-    public Bottoms(String id, String name, double unitPrice, int quantity, int reorderLevel, String waistSize, String color, String length) {
+    public Bottoms(String id, String name, double unitPrice, int quantity,
+            int reorderLevel, String waistSize, String color, String length) {
+
         super(id, name, unitPrice, quantity, reorderLevel);
 
         setWaistSize(waistSize);
@@ -19,7 +20,7 @@ public class Bottoms extends Product {
         if (waistSize != null && !waistSize.isBlank()) {
             this.waistSize = waistSize;
         } else {
-            throw new IllegalArgumentException("Waist size cannot be null or blank.");
+            throw new IllegalArgumentException("Waist size cannot be blank.");
         }
     }
     public String getColor() {
@@ -29,7 +30,7 @@ public class Bottoms extends Product {
         if (color != null && !color.isBlank()) {
             this.color = color;
         } else {
-            throw new IllegalArgumentException("Color cannot be null or blank.");
+            throw new IllegalArgumentException("Color cannot be blank.");
         }
     }
     public String getLength() {
@@ -39,7 +40,7 @@ public class Bottoms extends Product {
         if (length != null && !length.isBlank()) {
             this.length = length;
         } else {
-            throw new IllegalArgumentException("Length cannot be null or blank.");
+            throw new IllegalArgumentException("Length cannot be blank.");
         }
     }
     @Override
@@ -48,10 +49,21 @@ public class Bottoms extends Product {
     }
     @Override
     public String getProductInfo() {
-        return "Waist Size: " + waistSize + ", Color: " + color + ", Length: " + length;
+        return "Waist Size: " + waistSize + ", Color: " + color
+                + ", Length: " + length;
     }
     @Override
     public String getStorageData() {
         return waistSize + "|" + color + "|" + length;
-}
+    }
+    @Override
+    public void updateProductDetails(String[] details) {
+        if (details == null || details.length != 3) {
+            throw new IllegalArgumentException(
+                    "Bottoms requires exactly three details.");
+        }
+        setWaistSize(details[0]);
+        setColor(details[1]);
+        setLength(details[2]);
+    }
 }

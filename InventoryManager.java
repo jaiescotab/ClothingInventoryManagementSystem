@@ -157,32 +157,29 @@ public class InventoryManager {
         );
     }
     }
-    public boolean updateProduct(String id, Product updatedProduct) {
-    if (updatedProduct == null) {
-        throw new IllegalArgumentException("Updated product cannot be null.");
-    }
+   
+public boolean updateProduct(String id, String name, double unitPrice,
+        int reorderLevel, String[] details) {
 
     Product existingProduct = findProductById(id);
-    if (existingProduct != null) {
-        if (!existingProduct.getId().equalsIgnoreCase(updatedProduct.getId())) {
-            throw new IllegalArgumentException("Product ID cannot be changed.");
-        }
-        updatedProduct.setQuantity(existingProduct.getQuantity());
 
-        int index = products.indexOf(existingProduct);
-        products.set(index, updatedProduct);
-
-        addTransaction(
-            new StockTransaction(
-                "Update Product",
-                updatedProduct.getId(),
-                updatedProduct.getQuantity(),
-                java.time.LocalDateTime.now()
-            )
-        );
-        return true;
+    if (existingProduct == null) {
+        return false;
     }
-    return false;
+    existingProduct.updateProductDetails(details);
+    existingProduct.setName(name);
+    existingProduct.setUnitPrice(unitPrice);
+    existingProduct.setReorderLevel(reorderLevel);
+    
+    addTransaction(
+        new StockTransaction(
+            "Update Product",
+            id,
+            existingProduct.getQuantity(),
+            LocalDateTime.now()
+        )
+    );
+    return true;
 }
     public boolean deleteProduct(String id) {
 
