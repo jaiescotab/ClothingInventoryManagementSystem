@@ -560,7 +560,6 @@ case 4: {
             }
         }
     }
-
 private static void pointOfSale(Scanner input, InventoryManager inventory) {
 
     ArrayList<CartItem> cart = new ArrayList<>();
@@ -580,10 +579,9 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
             System.out.println("Available Stock: " + product.getQuantity());
             System.out.println("Unit Price: " + product.getUnitPrice());
 
-            System.out.print("Enter Quantity: ");
-            int quantity = Integer.parseInt(input.nextLine());
+            int quantity = getValidNumber(input, "Enter Quantity: ");
 
-            if (quantity <= 0 || quantity > product.getQuantity()) {
+            if (!inventory.hasSufficientStock(cart, product, quantity)) {
                 System.out.println("Invalid quantity or insufficient stock.");
             } else {
                 cart.add(new CartItem(product, quantity));
@@ -594,20 +592,19 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
         addMore = input.nextLine();
 
     } while (addMore.equalsIgnoreCase("Y"));
+
     if (cart.isEmpty()) {
         System.out.println("Cart is empty.");
         return;
     }
-    double subtotal = 0;
+    double subtotal = inventory.calculateCartSubtotal(cart);
 
     System.out.println("\n===== SHOPPING CART =====");
 
     for (CartItem item : cart) {
         System.out.println(item.getProduct().getName()
                 + " x " + item.getQuantity()
-                + " = " + item.getSubtotal());
-
-        subtotal += item.getSubtotal();
+                + " = " + inventory.calculateItemSubtotal(item));
     }
     System.out.println("Subtotal: " + subtotal);
 
@@ -616,54 +613,54 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
     System.out.println("2. Bulk Discount");
     System.out.println("3. Loyalty Discount");
 
-    int discountChoice = Integer.parseInt(input.nextLine());
-    double discountRate = 0;
+    int discountChoice = getValidChoice(input, 1, 3);
 
-    if (discountChoice == 2) {
-        discountRate = 0.10;
-    } else if (discountChoice == 3) {
-        discountRate = 0.05;
-    } else if (discountChoice != 1) {
-        System.out.println("Invalid discount choice.");
+    double discount = inventory.calculateDiscount(subtotal, discountChoice);
+    double total = inventory.calculateTotal(subtotal, discount);
+
+    System.out.printf("Discount: %.2f%n", discount);
+    System.out.printf("Total: %.2f%n", total);
+
+    double payment = 0;
+    boolean validPayment = false;
+
+    while (!validPayment) {
+        System.out.print("Enter Payment: ");
+
+        try {
+            payment = Double.parseDouble(input.nextLine());
+
+            validPayment = inventory.isValidPayment(payment, total);
+
+            if (!validPayment) {
+                System.out.println("Invalid or insufficient payment.");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid amount.");
+        }
+    }
+    if (!inventory.processSale(cart)) {
+        System.out.println("Sale could not be completed. Insufficient stock.");
         return;
     }
-    double discount = subtotal * discountRate;
-    double total = subtotal - discount;
-
-    System.out.println("Discount: " + discount);
-    System.out.println("Total: " + total);
-
-    System.out.print("Enter Payment: ");
-    double payment = Double.parseDouble(input.nextLine());
-
-    if (!Double.isFinite(payment) || payment < total) {
-        System.out.println("Insufficient or invalid payment.");
-        return;
-    }
-    // Deduct stock only after successful payment.
-    for (CartItem item : cart) {
-        inventory.stockOut(
-                item.getProduct().getId(),
-                item.getQuantity()
-        );
-    }
-    double change = payment - total;
+    double change = inventory.calculateChange(payment, total);
 
     System.out.println("\n========== RECEIPT ==========");
 
-    for (CartItem item : cart) {
-        System.out.println(item.getProduct().getName()
-                + " x " + item.getQuantity()
-                + " = " + item.getSubtotal());
-    }
-    System.out.println("-----------------------------");
-    System.out.println("Subtotal: " + subtotal);
-    System.out.println("Discount: " + discount);
-    System.out.println("Total: " + total);
-    System.out.println("Payment: " + payment);
-    System.out.println("Change: " + change);
-    System.out.println("=============================");
-    System.out.println("Thank you for shopping!");
+for (CartItem item : cart) {
+    System.out.printf("%s x %d = %.2f%n",
+            item.getProduct().getName(),
+            item.getQuantity(),
+            inventory.calculateItemSubtotal(item));
+}
+System.out.println("-----------------------------");
+System.out.printf("Subtotal: %.2f%n", subtotal);
+System.out.printf("Discount: %.2f%n", discount);
+System.out.printf("Total: %.2f%n", total);
+System.out.printf("Payment: %.2f%n", payment);
+System.out.printf("Change: %.2f%n", change);
+System.out.println("=============================");
+System.out.println("Thank you for shopping!");
 }
 private static void supplierManagement(
         Scanner input, InventoryManager inventory) {

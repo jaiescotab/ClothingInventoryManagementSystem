@@ -507,7 +507,6 @@ public ArrayList<Product> getRestockListBySupplier(String supplierId) {
 public ArrayList<Supplier> getSuppliers() {
     return new ArrayList<>(suppliers);
 }
-
 public ArrayList<Product> filterProducts(String category, double minPrice, double maxPrice, String stockStatus) {
 
     ArrayList<Product> filteredProducts = new ArrayList<>();
@@ -535,8 +534,79 @@ public ArrayList<Product> filterProducts(String category, double minPrice, doubl
         if (matchesCategory && matchesPrice && matchesStock) {
             filteredProducts.add(product);
         }
+   }
+    return filteredProducts;
+}
+public double calculateItemSubtotal(CartItem item) {
+    return item.getProduct().getUnitPrice() * item.getQuantity();
+}
+public double calculateCartSubtotal(ArrayList<CartItem> cart) {
+    double subtotal = 0;
+
+    for (CartItem item : cart) {
+        subtotal += calculateItemSubtotal(item);
+    }
+    return subtotal;
+}
+public double calculateDiscount(double subtotal, int discountChoice) {
+    if (discountChoice == 1) {
+        return 0;
+    } else if (discountChoice == 2) {
+        return subtotal * 0.10;
+    } else if (discountChoice == 3) {
+        return subtotal * 0.05;
+   }
+    throw new IllegalArgumentException("Invalid discount choice.");
+}
+public double calculateTotal(double subtotal, double discount) {
+    return subtotal - discount;
+}
+public boolean isValidPayment(double payment, double total) {
+    return Double.isFinite(payment) && payment >= total;
+}
+public double calculateChange(double payment, double total) {
+    return payment - total;
+}
+public boolean hasSufficientStock(
+        ArrayList<CartItem> cart, Product product, int quantity) {
+
+    if (product == null || quantity <= 0) {
+        return false;
+    }
+    int totalQuantity = quantity;
+
+    for (CartItem item : cart) {
+        if (item.getProduct().getId().equalsIgnoreCase(product.getId())) {
+            totalQuantity += item.getQuantity();
+        }
+    }
+    return totalQuantity <= product.getQuantity();
+}
+public boolean hasSufficientStock(ArrayList<CartItem> cart) {
+
+    for (CartItem item : cart) {
+        int totalQuantity = 0;
+
+        for (CartItem otherItem : cart) {
+            if (item.getProduct().getId().equalsIgnoreCase(
+                    otherItem.getProduct().getId())) {
+                totalQuantity += otherItem.getQuantity();
+            }
+        }
+        if (totalQuantity > item.getProduct().getQuantity()) {
+            return false;
+        }
+    }
+    return true;
+}
+public boolean processSale(ArrayList<CartItem> cart) {
+    if (cart == null || cart.isEmpty() || !hasSufficientStock(cart)) {
+        return false;
     }
 
-    return filteredProducts;
+    for (CartItem item : cart) {
+        stockOut(item.getProduct().getId(), item.getQuantity());
+    }
+    return true;
 }
 }
