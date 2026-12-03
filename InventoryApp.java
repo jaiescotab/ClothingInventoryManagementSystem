@@ -32,7 +32,6 @@ public class InventoryApp {
 
             switch (choice) {
 
-             
 case 1: {
     System.out.println("\n===== ADD PRODUCT =====");
     System.out.println("1. Tops");
@@ -41,9 +40,9 @@ case 1: {
 
     int categoryChoice = getValidChoice(input, 1, 3);
 
-  String id;
-  
-   while (true) {
+String id;
+
+while (true) {
     id = getNonEmptyInput(input, "Enter Product ID: ");
 
     if (inventory.isProductIdAvailable(id)) {
@@ -107,31 +106,37 @@ case 1: {
 
     break;
                 }
-                case 2:
-                    System.out.println("\n===== ALL PRODUCTS =====");
+case 2:
+    System.out.println("\n===== ALL PRODUCTS =====");
 
-                    if (inventory.getProducts().isEmpty()) {
-                        System.out.println("No products found.");
-                    } else {
-                        for (Product product : inventory.getProducts()) {
-                            System.out.println("\n-------------------------");
-                            System.out.println("Product ID: " + product.getId());
-                            System.out.println("Product Name: " + product.getName());
-                            System.out.println("Category: " + product.getCategory());
-                            System.out.println("Unit Price: " + product.getUnitPrice());
-                            System.out.println("Quantity: " + product.getQuantity());
-                            System.out.println("Reorder Level: " + product.getReorderLevel());
-                            System.out.println("Additional Details: " + product.getProductInfo());
-                        }
-                    }
-                    break;
+    if (inventory.getProducts().isEmpty()) {
+        System.out.println("No products found.");
+    } else {
+        System.out.printf("%-10s %-22s %-12s %-12s %-10s %-12s %-25s%n",
+                "ID", "NAME", "CATEGORY", "PRICE", "QUANTITY",
+                "REORDER", "ADDITIONAL DETAILS");
 
-                case 3: {
-                    System.out.println("\n===== SEARCH PRODUCT =====");
-                    System.out.println("1. Search by Product ID");
-                    System.out.println("2. Search by Product Name");
+        System.out.println("---------------------------------------------------------------------------------------------------------");
 
-                    int searchChoice = getValidChoice(input, 1, 2);
+        for (Product product : inventory.getProducts()) {
+            System.out.printf("%-10s %-22s %-12s %-12.2f %-10d %-12d %-25s%n",
+                    product.getId(),
+                    product.getName(),
+                    product.getCategory(),
+                    product.getUnitPrice(),
+                    product.getQuantity(),
+                    product.getReorderLevel(),
+                    product.getProductInfo());
+        }
+    }
+    break;
+
+ case 3: {
+            System.out.println("\n===== SEARCH PRODUCT =====");
+            System.out.println("1. Search by Product ID");
+            System.out.println("2. Search by Product Name");
+
+                int searchChoice = getValidChoice(input, 1, 2);
 
                     if (searchChoice == 1) {
                         String id = getNonEmptyInput(input, "Enter Product ID: ");
@@ -172,8 +177,7 @@ case 1: {
                         }
                     }
                     break;
-                }
-               
+}
 case 4: {
     System.out.println("\n===== UPDATE PRODUCT =====");
 
@@ -203,11 +207,10 @@ case 4: {
         String[] labels = existingProduct.getDetailLabels();
         String[] details = new String[labels.length];
 
-       for (int i = 0; i < labels.length; i++) {
+            for (int i = 0; i < labels.length; i++) {
             details[i] = getNonEmptyInput(
             input, "Enter New " + labels[i] + ": ");
 }
-    
         if (inventory.updateProduct(
                 id, name, unitPrice, reorderLevel, details)) {
 
@@ -228,7 +231,7 @@ case 4: {
     }
     break;
 }
-                case 5: {
+case 5: {
                     System.out.println("\n===== DELETE PRODUCT =====");
 
                     String id = getNonEmptyInput(input, "Enter Product ID to delete: ");
@@ -269,7 +272,7 @@ case 4: {
                     }
                     break;
                 }
-                case 6: {
+case 6: {
                     System.out.println("\n===== STOCK IN =====");
 
                     String id = getNonEmptyInput(input, "Enter Product ID: ");
@@ -293,38 +296,35 @@ case 4: {
                     }
                     break;
                 }
-                case 7: {
-                    System.out.println("\n===== STOCK OUT =====");
+case 7: {
+    System.out.println("\n===== STOCK OUT =====");
 
-                    String id = getNonEmptyInput(input, "Enter Product ID: ");
-                    Product product = inventory.findProductById(id);
+    String id = getNonEmptyInput(input, "Enter Product ID: ");
+    Product product = inventory.findProductById(id);
 
-                    if (product == null) {
-                        System.out.println("Product not found.");
-                    } else {
-                        int quantity = getValidNumber(input, "Enter quantity to remove: ");
-                        while (quantity <= 0) {
-                            System.out.println("Quantity must be greater than zero.");
-                            quantity = getValidNumber(input, "Enter quantity to remove: ");
-                        }
+    if (product == null) {
+        System.out.println("Product not found.");
+    } else {
+        int quantity = getValidNumber(input, "Enter quantity to remove: ");
 
-                        if (quantity > product.getQuantity()) {
-                            System.out.println("Insufficient stock. Available quantity: "
-                                    + product.getQuantity());
-                        } else if (inventory.stockOut(id, quantity)) {
-                            System.out.println("Stock removed successfully!");
-                            System.out.println("Updated Quantity: " + product.getQuantity());
+        while (quantity <= 0) {
+            System.out.println("Quantity must be greater than zero.");
+            quantity = getValidNumber(input, "Enter quantity to remove: ");
+        }
+        if (inventory.stockOut(id, quantity)) {
+            System.out.println("Stock removed successfully!");
+            System.out.println("Updated Quantity: " + product.getQuantity());
+            }
+        if (inventory.getLowStockProducts().contains(product)) {
+        System.out.println("WARNING: Product has reached its reorder level!"); }
+        else {
+            System.out.println("Stock out failed. Check available stock.");
+        }
 
-                            if (product.getQuantity() <= product.getReorderLevel()) {
-                                System.out.println("WARNING: Product has reached its reorder level!");
-                            }
-                        } else {
-                            System.out.println("Stock out failed.");
-                        }
-                    }
-                    break;
-                }
-                case 8: {
+    }
+    break;
+}
+case 8: {
                     System.out.println("\n===== LOW-STOCK PRODUCTS =====");
 
                     ArrayList<Product> lowStockProducts = inventory.getLowStockProducts();
@@ -345,7 +345,7 @@ case 4: {
                     }
                     break;
                 }
-                                case 9: {
+case 9: {
                     System.out.println("\n===== SORT PRODUCTS =====");
                     System.out.println("1. Sort by Name");
                     System.out.println("2. Sort by Price");
@@ -380,11 +380,11 @@ case 4: {
                     }
                     break;
                 }
-                 case 10:
+ case 10:
                     System.out.println(inventory.generateSummaryReport());
                     break;
 
-                 case 11:
+case 11:
                     System.out.println("\n===== TRANSACTION HISTORY =====");
 
                     ArrayList<StockTransaction> transactions = inventory.getTransactions();
@@ -398,11 +398,11 @@ case 4: {
                             System.out.println("Product ID: " + transaction.getProductId());
                             System.out.println("Quantity: " + transaction.getQuantity());
                             System.out.println("Timestamp: "  + transaction.getTimestamp().format(
-                          java.time.format.DateTimeFormatter.ofPattern("MMMM d, yyyy hh:mm a")));
+                            java.time.format.DateTimeFormatter.ofPattern("MMMM d, yyyy hh:mm a")));
                         }
                     }
                     break;
-                    case 12:
+case 12:
     System.out.println("\n===== ADVANCED SEARCH AND FILTERS =====");
 
     System.out.println("1. All Categories");
@@ -427,7 +427,6 @@ case 4: {
             category = "Outerwear";
             break;
     }
-
     System.out.print("Minimum Price: ");
     double minPrice = getValidPrice(input);
 
@@ -438,7 +437,6 @@ case 4: {
         System.out.println("Maximum price cannot be lower than minimum price.");
         break;
     }
-
     System.out.println("\nStock Status:");
     System.out.println("1. All");
     System.out.println("2. In Stock");
@@ -481,11 +479,11 @@ case 4: {
         }
     }
     break;
-    case 13:
+
+case 13:
     pointOfSale(input, inventory);
     break;
-
-    case 14:
+case 14:
     supplierManagement(input, inventory);
     break;
     case 15:
@@ -495,12 +493,12 @@ case 4: {
         System.out.println("No stock transaction available to undo.");
     }
     break;
-                          case 0:
-                    inventory.saveData();
-                    System.out.println("Exiting Inventory Management System...");
-                    break;
-                default:
-                    System.out.println("This feature is not implemented yet.");
+case 0:
+        inventory.saveData();
+            System.out.println("Exiting Inventory Management System...");
+            break;
+            default:
+            System.out.println("This feature is not implemented yet.");
             }
         } while (choice != 0);
         input.close();
@@ -700,7 +698,6 @@ private static void supplierManagement(
                 }
                 break;
             }
-
             case 2: {
                 System.out.println("\n===== ASSIGN PRODUCT TO SUPPLIER =====");
 
@@ -715,7 +712,6 @@ private static void supplierManagement(
                 }
                 break;
             }
-
             case 3: {
                 System.out.println("\n===== VIEW PRODUCTS BY SUPPLIER =====");
 
@@ -741,7 +737,6 @@ private static void supplierManagement(
                 }
                 break;
             }
-
             case 4: {
                 System.out.println("\n===== SUPPLIER RESTOCK LIST =====");
 
@@ -768,7 +763,6 @@ private static void supplierManagement(
                 break;
             }
         }
-
     } while (choice != 0);
 }
 }

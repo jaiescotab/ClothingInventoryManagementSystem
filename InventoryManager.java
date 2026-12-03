@@ -208,9 +208,8 @@ public boolean updateProduct(String id, String name, double unitPrice,
 
         if (transaction == null) {
             throw new IllegalArgumentException("Transaction cannot be null.");
-        } else {
-            transactions.add(transaction);
         }
+          transactions.add(transaction);
     }
     public boolean stockIn(String id, int quantity) {
         if (quantity <= 0) {
@@ -265,9 +264,7 @@ public boolean undoLastTransaction() {
     if (transactions.isEmpty()) {
         return false;
     }
-
     StockTransaction lastTransaction = null;
-
     // Find the most recent stock movement
     for (int i = transactions.size() - 1; i >= 0; i--) {
 
@@ -366,7 +363,8 @@ public void sortByPrice(boolean ascending) {
             }
         }
     }
-}public void sortByQuantity(boolean ascending) {
+}
+public void sortByQuantity(boolean ascending) {
     for (int i = 0; i < products.size() - 1; i++) {
         for (int j = i + 1; j < products.size(); j++) {
 
@@ -380,23 +378,49 @@ public void sortByPrice(boolean ascending) {
         }
     }
         }
-        public String generateSummaryReport() {
-           int totalProducts = products.size();
-           int totalUnits = calculateTotalUnits(0);
-           double totalInventoryValue = 0;
+      
+public String generateSummaryReport() {
+    int totalProducts = products.size();
+    int totalUnits = calculateTotalUnits(0);
+    double totalInventoryValue = 0;
 
-          for (Product product : products) {
+    int topsCount = 0;
+    int bottomsCount = 0;
+    int outerwearCount = 0;
 
-            totalInventoryValue +=
-             product.getInventoryValue();
+    double topsValue = 0;
+    double bottomsValue = 0;
+    double outerwearValue = 0;
 
-}
+    for (Product product : products) {
+        double value = product.getInventoryValue();
+        totalInventoryValue += value;
+
+        if (product.getCategory().equals("Tops")) {
+            topsCount++;
+            topsValue += value;
+        } else if (product.getCategory().equals("Bottoms")) {
+            bottomsCount++;
+            bottomsValue += value;
+        } else if (product.getCategory().equals("Outerwear")) {
+            outerwearCount++;
+            outerwearValue += value;
+        }
+    }
     String report = "";
 
     report += "\n===== INVENTORY SUMMARY REPORT =====\n";
     report += "Total Products: " + totalProducts + "\n";
     report += "Total Units: " + totalUnits + "\n";
     report += "Total Inventory Value: " + totalInventoryValue + "\n";
+
+    report += "\n===== CATEGORY SUMMARY =====\n";
+    report += "Tops - Products: " + topsCount
+            + ", Inventory Value: " + topsValue + "\n";
+    report += "Bottoms - Products: " + bottomsCount
+            + ", Inventory Value: " + bottomsValue + "\n";
+    report += "Outerwear - Products: " + outerwearCount
+            + ", Inventory Value: " + outerwearValue + "\n";
 
     report += "\n===== LOW-STOCK PRODUCTS =====\n";
 
