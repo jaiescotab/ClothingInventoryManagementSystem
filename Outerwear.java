@@ -66,4 +66,8 @@ public class Outerwear extends Product {
         setColor(details[1]);
         setGarmentType(details[2]);
     }
+    @Override
+    public String[] getDetailLabels() {
+    return new String[]{"Size", "Color", "Garment Type"};
+}
 }

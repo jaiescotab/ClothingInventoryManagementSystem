@@ -66,4 +66,8 @@ public class Bottoms extends Product {
         setColor(details[1]);
         setLength(details[2]);
     }
+    @Override
+    public String[] getDetailLabels() {
+    return new String[]{"Waist Size", "Color", "Length"};
+}
 }

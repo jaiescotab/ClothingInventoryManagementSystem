@@ -66,4 +66,8 @@ public class Tops extends Product {
         setColor(details[1]);
         setSleeveType(details[2]);
     }
+    @Override
+    public String[] getDetailLabels() {
+    return new String[]{"Size", "Color", "Sleeve Type"};
+}
 }

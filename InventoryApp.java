@@ -193,14 +193,16 @@ case 4: {
         double unitPrice = getValidPrice(input);
         int reorderLevel = getValidNumber(input, "Enter New Reorder Level: ");
 
-        System.out.println("\nEnter the three category-specific details in the same order shown above.");
+        System.out.println("\nEnter the Product Details:");
 
-        String[] details = new String[3];
+        String[] labels = existingProduct.getDetailLabels();
+        String[] details = new String[labels.length];
 
-        details[0] = getNonEmptyInput(input, "Enter New First Detail: ");
-        details[1] = getNonEmptyInput(input, "Enter New Second Detail: ");
-        details[2] = getNonEmptyInput(input, "Enter New Third Detail: ");
-
+       for (int i = 0; i < labels.length; i++) {
+            details[i] = getNonEmptyInput(
+            input, "Enter New " + labels[i] + ": ");
+}
+    
         if (inventory.updateProduct(
                 id, name, unitPrice, reorderLevel, details)) {
 
