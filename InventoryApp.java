@@ -392,7 +392,8 @@ case 4: {
                             System.out.println("Transaction Type: " + transaction.getTransactionType());
                             System.out.println("Product ID: " + transaction.getProductId());
                             System.out.println("Quantity: " + transaction.getQuantity());
-                            System.out.println("Timestamp: " + transaction.getTimestamp());
+                            System.out.println("Timestamp: "  + transaction.getTimestamp().format(
+                          java.time.format.DateTimeFormatter.ofPattern("MMMM d, yyyy hh:mm a")));
                         }
                     }
                     break;
