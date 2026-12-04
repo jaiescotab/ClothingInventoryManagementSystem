@@ -273,7 +273,6 @@ case 0:
             System.out.println("Quantity must be greater than zero.");
             quantity = getValidNumber(input, "Enter quantity to add: ");
         }
-
         if (inventory.stockIn(id, quantity)) {
             System.out.println("Stock added successfully!");
             System.out.println("Updated Quantity: " + product.getQuantity());
@@ -314,16 +313,8 @@ case 0:
     System.out.println("\n===== LOW-STOCK PRODUCTS =====");
 
     ArrayList<Product> lowStockProducts = inventory.getLowStockProducts();
-
-    if (lowStockProducts.isEmpty()) {
-        System.out.println("No low-stock products found.");
-    } else {
-        for (Product product : lowStockProducts) {
-            System.out.println("\n-------------------------");
-            displayProduct(product);
-        }
-    }
-    }
+    printProductTable(lowStockProducts, "No low-stock products found.");
+}
     private static void sortProducts(Scanner input, InventoryManager inventory) {
     System.out.println("\n===== SORT PRODUCTS =====");
     System.out.println("1. Sort by Name");
@@ -346,11 +337,7 @@ case 0:
         inventory.sortByQuantity(ascending);
     }
     System.out.println("\nProducts sorted successfully!");
-
-    for (Product product : inventory.getProducts()) {
-        System.out.println("\n-------------------------");
-        displayProduct(product);
-    }
+    printProductTable(inventory.getProducts(), "No products found.");
 }
 private static void generateSummaryReport(InventoryManager inventory) {
     System.out.println(inventory.generateSummaryReport());
@@ -430,20 +417,8 @@ private static void viewTransactionHistory(InventoryManager inventory) {
     ArrayList<Product> filteredProducts =
             inventory.filterProducts(category, minPrice, maxPrice, stockStatus);
 
-    if (filteredProducts.isEmpty()) {
-        System.out.println("No matching products found.");
-    } else {
-        System.out.println("\n===== FILTERED PRODUCTS =====");
-
-        for (Product product : filteredProducts) {
-            System.out.println("\nID: " + product.getId());
-            System.out.println("Name: " + product.getName());
-            System.out.println("Category: " + product.getCategory());
-            System.out.println("Price: " + product.getUnitPrice());
-            System.out.println("Quantity: " + product.getQuantity());
-            System.out.println("Details: " + product.getProductInfo());
-        }
-    }
+    System.out.println("\n===== FILTERED PRODUCTS =====");
+    printProductTable(filteredProducts, "No matching products found.");
     }
     private static void undoLastTransaction(InventoryManager inventory) {
     if (inventory.undoLastTransaction()) {
@@ -666,53 +641,32 @@ private static void supplierManagement(
             case 3: {
                 System.out.println("\n===== VIEW PRODUCTS BY SUPPLIER =====");
 
-                String supplierId = getNonEmptyInput(input, "Enter Supplier ID: ");
-
+            String supplierId = getNonEmptyInput(input, "Enter Supplier ID: ");
+  
                 try {
-                    ArrayList<Product> products =
-                            inventory.getProductsBySupplier(supplierId);
+                ArrayList<Product> products =
+                inventory.getProductsBySupplier(supplierId);
 
-                    if (products.isEmpty()) {
-                        System.out.println("No products assigned to this supplier.");
-                    } else {
-                        for (Product product : products) {
-                            System.out.println("\n-------------------------");
-                            System.out.println("Product ID: " + product.getId());
-                            System.out.println("Product Name: " + product.getName());
-                            System.out.println("Category: " + product.getCategory());
-                            System.out.println("Quantity: " + product.getQuantity());
-                        }
-                    }
-                } catch (IllegalArgumentException e) {
+                    printProductTable(products, "No products assigned to this supplier.");
+            } catch (IllegalArgumentException e) {
                     System.out.println(e.getMessage());
                 }
-                break;
-            }
+                    break;
+}
             case 4: {
                 System.out.println("\n===== SUPPLIER RESTOCK LIST =====");
 
                 String supplierId = getNonEmptyInput(input, "Enter Supplier ID: ");
-
                 try {
                     ArrayList<Product> restockList =
-                            inventory.getRestockListBySupplier(supplierId);
+                inventory.getRestockListBySupplier(supplierId);
 
-                    if (restockList.isEmpty()) {
-                        System.out.println("No products need restocking.");
-                    } else {
-                        for (Product product : restockList) {
-                            System.out.println("\n-------------------------");
-                            System.out.println("Product ID: " + product.getId());
-                            System.out.println("Product Name: " + product.getName());
-                            System.out.println("Current Quantity: " + product.getQuantity());
-                            System.out.println("Reorder Level: " + product.getReorderLevel());
-                        }
-                    }
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
+                    printProductTable(restockList, "No products need restocking.");
+                    } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+    }
                 break;
-            }
+}
         }
     } while (choice != 0);
 }
