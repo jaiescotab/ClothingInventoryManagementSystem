@@ -13,9 +13,11 @@ public class Tops extends Product {
         setColor(color);
         setSleeveType(sleeveType);
     }
+
     public String getSize() {
         return size;
     }
+
     public void setSize(String size) {
         if (size != null && !size.isBlank()) {
             this.size = size;
@@ -23,9 +25,11 @@ public class Tops extends Product {
             throw new IllegalArgumentException("Size cannot be blank.");
         }
     }
+
     public String getColor() {
         return color;
     }
+
     public void setColor(String color) {
         if (color != null && !color.isBlank()) {
             this.color = color;
@@ -33,9 +37,11 @@ public class Tops extends Product {
             throw new IllegalArgumentException("Color cannot be blank.");
         }
     }
+
     public String getSleeveType() {
         return sleeveType;
     }
+
     public void setSleeveType(String sleeveType) {
         if (sleeveType != null && !sleeveType.isBlank()) {
             this.sleeveType = sleeveType;
@@ -43,19 +49,23 @@ public class Tops extends Product {
             throw new IllegalArgumentException("Sleeve type cannot be blank.");
         }
     }
+
     @Override
     public String getCategory() {
         return "Tops";
     }
+
     @Override
     public String getProductInfo() {
         return "Size: " + size + ", Color: " + color
                 + ", Sleeve Type: " + sleeveType;
     }
+
     @Override
     public String getStorageData() {
         return size + "|" + color + "|" + sleeveType;
     }
+
     @Override
     public void updateProductDetails(String[] details) {
         if (details == null || details.length != 3) {
@@ -66,8 +76,9 @@ public class Tops extends Product {
         setColor(details[1]);
         setSleeveType(details[2]);
     }
+
     @Override
     public String[] getDetailLabels() {
-    return new String[]{"Size", "Color", "Sleeve Type"};
-}
+        return new String[] { "Size", "Color", "Sleeve Type" };
+    }
 }

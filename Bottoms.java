@@ -13,9 +13,11 @@ public class Bottoms extends Product {
         setColor(color);
         setLength(length);
     }
+
     public String getWaistSize() {
         return waistSize;
     }
+
     public void setWaistSize(String waistSize) {
         if (waistSize != null && !waistSize.isBlank()) {
             this.waistSize = waistSize;
@@ -23,9 +25,11 @@ public class Bottoms extends Product {
             throw new IllegalArgumentException("Waist size cannot be blank.");
         }
     }
+
     public String getColor() {
         return color;
     }
+
     public void setColor(String color) {
         if (color != null && !color.isBlank()) {
             this.color = color;
@@ -33,9 +37,11 @@ public class Bottoms extends Product {
             throw new IllegalArgumentException("Color cannot be blank.");
         }
     }
+
     public String getLength() {
         return length;
     }
+
     public void setLength(String length) {
         if (length != null && !length.isBlank()) {
             this.length = length;
@@ -43,19 +49,23 @@ public class Bottoms extends Product {
             throw new IllegalArgumentException("Length cannot be blank.");
         }
     }
+
     @Override
     public String getCategory() {
         return "Bottoms";
     }
+
     @Override
     public String getProductInfo() {
         return "Waist Size: " + waistSize + ", Color: " + color
                 + ", Length: " + length;
     }
+
     @Override
     public String getStorageData() {
         return waistSize + "|" + color + "|" + length;
     }
+
     @Override
     public void updateProductDetails(String[] details) {
         if (details == null || details.length != 3) {
@@ -66,8 +76,9 @@ public class Bottoms extends Product {
         setColor(details[1]);
         setLength(details[2]);
     }
+
     @Override
     public String[] getDetailLabels() {
-    return new String[]{"Waist Size", "Color", "Length"};
-}
+        return new String[] { "Waist Size", "Color", "Length" };
+    }
 }
