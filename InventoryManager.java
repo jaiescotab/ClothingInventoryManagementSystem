@@ -5,12 +5,16 @@ import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.LinkedHashMap;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class InventoryManager {
 
     private ArrayList<Product> products;
     private ArrayList<StockTransaction> transactions;
     private ArrayList<Supplier> suppliers;
+    private static final DateTimeFormatter TRANSACTION_FORMAT = DateTimeFormatter.ofPattern("MMMM d, yyyy hh:mm:ss a",
+            Locale.ENGLISH);
 
     public InventoryManager() {
         products = new ArrayList<>();
@@ -69,11 +73,16 @@ public class InventoryManager {
                         }
 
                     } else if (data[0].equals("T") && data.length == 5) {
+                        LocalDateTime timestamp;
+
+                        try {
+                            timestamp = LocalDateTime.parse(data[4], TRANSACTION_FORMAT);
+                        } catch (java.time.format.DateTimeParseException e) {
+                            timestamp = LocalDateTime.parse(data[4]);
+                        }
+
                         transactions.add(new StockTransaction(
-                                data[1],
-                                data[2],
-                                Integer.parseInt(data[3]),
-                                LocalDateTime.parse(data[4])));
+                                data[1], data[2], Integer.parseInt(data[3]), timestamp));
                     }
 
                 } catch (Exception e) {
@@ -459,7 +468,7 @@ public class InventoryManager {
                 writer.println("T|" + transaction.getTransactionType()
                         + "|" + transaction.getProductId()
                         + "|" + transaction.getQuantity()
-                        + "|" + transaction.getTimestamp());
+                        + "|" + transaction.getTimestamp().format(TRANSACTION_FORMAT));
             }
 
             System.out.println("Inventory, suppliers, and transaction history saved successfully!");

@@ -7,14 +7,18 @@ P|Tops|T004|Long Sleeve Blouse|550.0|8|3|S|Blue|Long Sleeve
 P|Outerwear|O003|Cardigan|850.0|9|3|S|Cream|Cardigan
 P|Bottoms|B001|Straight Jeans|899.0|10|3|27|Blue|Full Length
 P|Outerwear|O002|Hoodie|950.0|10|3|L|Gray|Hoodie
-P|Tops|T003|Crop Top|350.0|12|4|XS|Pink|Sleeveless
-P|Tops|T002|Polo Shirt|450.0|14|5|L|Black|Short Sleeve
+P|Tops|T003|Crop Top|350.0|15|4|XS|Pink|Sleeveless
+P|Tops|T002|Polo Shirt|450.0|13|5|L|Black|Short Sleeve
 P|Bottoms|B002|Cargo Pants|750.0|14|4|28|Black|Full Length
 P|Tops|T001|Basic T-Shirt|299.0|18|5|M|White|Short Sleeve
-P|Bottoms|B003|Denim Shorts|499.0|18|5|26|Light Blue|Short
+P|Bottoms|B003|Denim Shorts|499.0|15|5|26|Light Blue|Short
 S|T001|sample|09928291012
 SP|T001|T001
-T|Add Product|T005|2|2026-12-04T07:35:26.830322
-T|Update Product|T005|2|2026-12-04T07:41:49.358408500
-T|Stock Out|T001|2|2026-12-04T08:27:46.249674
-T|Stock Out|T002|1|2026-12-04T08:27:46.249674
+T|Add Product|T005|2|December 4, 2026 07:35:26 AM
+T|Update Product|T005|2|December 4, 2026 07:41:49 AM
+T|Stock Out|T001|2|December 4, 2026 08:27:46 AM
+T|Stock Out|T002|1|December 4, 2026 08:27:46 AM
+T|Stock In|T003|5|December 4, 2026 11:55:22 PM
+T|Stock Out|B003|3|December 4, 2026 11:57:02 PM
+T|Stock Out|T003|2|December 5, 2026 12:01:00 AM
+T|Stock Out|T002|1|December 5, 2026 12:01:00 AM
