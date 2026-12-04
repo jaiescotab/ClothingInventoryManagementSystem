@@ -88,7 +88,7 @@ public class InventoryManager {
         return false;
     }
     }
-    public void loadSampleData() {
+    private void loadSampleData() {
 
     // TOPS
     products.add(new Tops("T001", "Basic T-Shirt", 299.00, 20, 5, "M", "White", "Short Sleeve"));
@@ -203,12 +203,12 @@ public boolean updateProduct(String id, String name, double unitPrice,
     }
     return false;
 }
-    public void addTransaction(StockTransaction transaction) {
+    private void addTransaction(StockTransaction transaction) {
 
         if (transaction == null) {
             throw new IllegalArgumentException("Transaction cannot be null.");
         }
-          transactions.add(transaction);
+        transactions.add(transaction);
     }
     public boolean stockIn(String id, int quantity) {
         if (quantity <= 0) {
