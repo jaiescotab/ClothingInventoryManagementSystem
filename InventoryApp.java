@@ -99,7 +99,7 @@ case 0:
     while (true) {
         id = getNonEmptyInput(input, "Enter Product ID: ");
 
-        if (inventory.isProductIdAvailable(id)) {
+       if (inventory.findProductById(id) == null) {
             break;
         }
         System.out.println("Product ID already exists. Please enter another ID.");
@@ -155,28 +155,8 @@ case 0:
     }
     private static void viewAllProducts(InventoryManager inventory) {
     System.out.println("\n===== ALL PRODUCTS =====");
-
-    if (inventory.getProducts().isEmpty()) {
-        System.out.println("No products found.");
-    } else {
-        System.out.printf("%-10s %-22s %-12s %-12s %-10s %-12s %-25s%n",
-                "ID", "NAME", "CATEGORY", "PRICE", "QUANTITY",
-                "REORDER", "ADDITIONAL DETAILS");
-
-        System.out.println("---------------------------------------------------------------------------------------------------------");
-
-        for (Product product : inventory.getProducts()) {
-            System.out.printf("%-10s %-22s %-12s %-12.2f %-10d %-12d %-25s%n",
-                    product.getId(),
-                    product.getName(),
-                    product.getCategory(),
-                    product.getUnitPrice(),
-                    product.getQuantity(),
-                    product.getReorderLevel(),
-                    product.getProductInfo());
-        }
-    }
-    }
+    printProductTable(inventory.getProducts(), "No products found.");
+}
     private static void searchProduct(Scanner input, InventoryManager inventory) {
     System.out.println("\n===== SEARCH PRODUCT =====");
     System.out.println("1. Search by Product ID");
@@ -199,17 +179,10 @@ case 0:
         ArrayList<Product> foundProducts =
                 inventory.searchProductsByName(name);
 
-        if (foundProducts.isEmpty()) {
-            System.out.println("No products found with that name.");
-        } else {
-            System.out.println("\n===== SEARCH RESULTS =====");
-
-            for (Product product : foundProducts) {
-                displayProduct(product);
-            }
-        }
+        System.out.println("\n===== SEARCH RESULTS =====");
+        printProductTable(foundProducts, "No products found with that name.");
     }
-    }
+}
     private static void updateProduct(Scanner input, InventoryManager inventory) {
     System.out.println("\n===== UPDATE PRODUCT =====");
 
@@ -588,7 +561,7 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
         System.out.printf("%s x %d = %.2f%n",
         item.getProduct().getName(),
         item.getQuantity(),
-        inventory.calculateItemSubtotal(item));
+        item.getSubtotal());
     }
     System.out.printf("Subtotal: %.2f%n", subtotal);
 
@@ -632,10 +605,7 @@ private static void pointOfSale(Scanner input, InventoryManager inventory) {
     System.out.println("\n========== RECEIPT ==========");
 
 for (CartItem item : cart) {
-    System.out.printf("%s x %d = %.2f%n",
-            item.getProduct().getName(),
-            item.getQuantity(),
-            inventory.calculateItemSubtotal(item));
+    System.out.printf("%s x %d = %.2f%n", item.getProduct().getName(), item.getQuantity(), item.getSubtotal());
 }
 System.out.println("-----------------------------");
 System.out.printf("Subtotal: %.2f%n", subtotal);
@@ -754,5 +724,21 @@ private static void displayProduct(Product product) {
     System.out.println("Quantity: " + product.getQuantity());
     System.out.println("Reorder Level: " + product.getReorderLevel());
     System.out.println("Additional Details: " + product.getProductInfo());
+}
+private static void printProductTable(ArrayList<Product> products, String emptyMessage) {
+    if (products.isEmpty()) {
+        System.out.println(emptyMessage);
+        return;
+    }
+
+    System.out.printf("%-10s %-22s %-12s %-12s %-10s %-12s %s%n",
+            "ID", "NAME", "CATEGORY", "PRICE", "QUANTITY", "REORDER", "ADDITIONAL DETAILS");
+    System.out.println("-".repeat(110));
+
+    for (Product p : products) {
+        System.out.printf("%-10s %-22s %-12s %-12.2f %-10d %-12d %s%n",
+                p.getId(), p.getName(), p.getCategory(), p.getUnitPrice(),
+                p.getQuantity(), p.getReorderLevel(), p.getProductInfo());
+    }
 }
 }

@@ -114,9 +114,6 @@ public class InventoryManager {
     public ArrayList<StockTransaction> getTransactions() {
         return new ArrayList<>(transactions);
     }
-   public boolean isProductIdAvailable(String id) {
-    return findProductById(id) == null;
-    }
         public ArrayList<Product> searchProductsByName(String name) {
 
     if (name == null || name.isBlank()) {
@@ -509,9 +506,6 @@ public ArrayList<Product> getRestockListBySupplier(String supplierId) {
     }
     return supplier.getRestockList();
 }
-public ArrayList<Supplier> getSuppliers() {
-    return new ArrayList<>(suppliers);
-}
 public ArrayList<Product> filterProducts(String category, double minPrice, double maxPrice, String stockStatus) {
 
     ArrayList<Product> filteredProducts = new ArrayList<>();
@@ -542,14 +536,11 @@ public ArrayList<Product> filterProducts(String category, double minPrice, doubl
    }
     return filteredProducts;
 }
-public double calculateItemSubtotal(CartItem item) {
-    return item.getProduct().getUnitPrice() * item.getQuantity();
-}
 public double calculateCartSubtotal(ArrayList<CartItem> cart) {
     double subtotal = 0;
 
     for (CartItem item : cart) {
-        subtotal += calculateItemSubtotal(item);
+        subtotal += item.getSubtotal();
     }
     return subtotal;
 }
@@ -587,25 +578,8 @@ public boolean hasSufficientStock(
     }
     return totalQuantity <= product.getQuantity();
 }
-public boolean hasSufficientStock(ArrayList<CartItem> cart) {
-
-    for (CartItem item : cart) {
-        int totalQuantity = 0;
-
-        for (CartItem otherItem : cart) {
-            if (item.getProduct().getId().equalsIgnoreCase(
-                    otherItem.getProduct().getId())) {
-                totalQuantity += otherItem.getQuantity();
-            }
-        }
-        if (totalQuantity > item.getProduct().getQuantity()) {
-            return false;
-        }
-    }
-    return true;
-}
 public boolean processSale(ArrayList<CartItem> cart) {
-    if (cart == null || cart.isEmpty() || !hasSufficientStock(cart)) {
+    if (cart == null || cart.isEmpty()) {
         return false;
     }
     for (CartItem item : cart) {
