@@ -272,6 +272,9 @@ public boolean undoLastTransaction() {
 
         StockTransaction transaction = transactions.get(i);
         String type = transaction.getTransactionType();
+        if (type.startsWith("Undo")) {
+        return false;
+}
 
         if (type.equalsIgnoreCase("Stock In")
                 || type.equalsIgnoreCase("Stock Out")) {

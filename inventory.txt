@@ -11,3 +11,6 @@ P|Outerwear|O001|Denim Jacket|1200.0|6|2|M|Blue|Jacket
 P|Outerwear|O002|Hoodie|950.0|10|3|L|Gray|Hoodie
 P|Outerwear|O003|Cardigan|850.0|9|3|S|Cream|Cardigan
 P|Outerwear|O004|Sweater|1100.0|5|2|L|Black|Sweater
+P|Tops|T005|Tank Top|399.0|2|5|25|Matcha|Sleeveless
+T|Add Product|T005|2|2026-12-04T07:35:26.830322
+T|Update Product|T005|2|2026-12-04T07:41:49.358408500
